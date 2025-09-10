@@ -1,0 +1,24 @@
+spring:
+  datasource:
+    # settings par défaut sont pour PostgreSQL. Pour SQLite, utilisez le profile 'sqlite'
+    url: jdbc:postgresql://localhost:5432/inventorydb
+    username: inventory_user
+    password: inventory_pass
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+
+---
+
+spring:
+  config:
+    activate:
+      on-profile: sqlite
+  datasource:
+    url: jdbc:sqlite:inventory-dev.db
+    driver-class-name: org.sqlite.JDBC
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
